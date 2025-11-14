@@ -1,0 +1,69 @@
+Algoritmo "ReserveCinema"
+Var
+   cadeira: vetor[1..10] de inteiro
+   i, opcao: inteiro
+   codigo: caractere
+   continuar: caractere
+Inicio
+      // inicia todas as cadeiras como livre (0)
+      para i <- 1 ate 10 faca
+           cadeira[i] <- 0
+      fimpara
+      
+      Escreval("[B1][B2][B3][B4][B5][B6][B7][B8][B9][B10]")
+
+
+      continuar <- "S"
+      
+
+      enquanto (continuar = "S")ou (continuar = "s") faca
+    
+      Escreval("[B1][B2][B3][B4][B5][B6][B7][B8][B9][B10]")
+      Escreva("Digite a cadeira (ex: B3, b6, B10): ")
+      Leia(codigo)
+
+        // Converte tudo para minúsculo
+        codigo <- minusculo(codigo)
+
+        // Se for cadeira 10 (tem duas posições)
+        se comprimento(codigo) = 3 entao
+             opcao <- caracpara inteiro(codigo[2])
+        senao
+             opcao <- caracpara inteiro(codigo[2] + codigo[3])
+        fimse
+
+   
+      // valida
+      se (opcao >= 1) e (opcao <= 10) entao
+      
+       se cadeira[opcao] = 0 entao
+          cadeira[opcao] <- 1
+          Escreval("Reserva confirmada para fileira B", opcao)
+       senao
+            Escreval("Cadeira B", opcao, " já está ocupada!")
+
+       fimse
+   senao
+            Escreval("Código inválida! Digite o numero B1, B10")
+        fimse
+        
+        Escreva("Deseja reservar outra cadeira (S/N)? ")
+        Leia(continuar)
+
+     Escreval("-------------------------------------------------")
+   fimenquanto
+   
+    // Resultado final
+    Escreval()
+   Escreval("--Resultado Final------")
+   para i <- 1 ate 10 faca
+        se cadeira[i] = 0 entao
+           Escreva(" B", i, ": livre")
+        senao
+             Escreva(" B", i, ": ocupado")
+        fimse
+   fimpara
+   
+   Escreval()
+   Escreval("Fim do programa.")
+Fimalgoritmo
